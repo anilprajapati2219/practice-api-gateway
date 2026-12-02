@@ -24,6 +24,7 @@ spring:
               - "http://localhost:8080"
               - "https://practicegateway-api.sandhata.com/"
               - "https://dev.api-practicegateway.sandhata.com"
+              - "https://practice-dashboard.sandhata.com"
             allowedMethods:
               - GET
               - POST
@@ -111,7 +112,7 @@ spring:
         - id: frontend-new-ui
           uri: ${NEW_UI_FRONTEND_URL:http://practice-dashboard-service-new-ui.practice-dashboard-new-ui-dev.svc.cluster.local:80}
           predicates:
-            - Host=new-practice-dashboard-dev.sandhata.com
+            - Host=new-practice-dashboard-dev.sandhata.com,practice-dashboard.sandhata.com
             - Path=/**
 
         # ─── Static Frontend (Angular) ────────────────────────────────────────
@@ -140,7 +141,7 @@ azure:
   # identical to what's registered in Azure and what that frontend used in
   # its own /authorize call (trailing slash or not — Angular's is
   # registered WITHOUT one, confirmed working, so it has none here too).
-  redirect-uri: ${AZURE_REDIRECT_URI:https://practice-dashboard-dev.sandhata.com,https://new-practice-dashboard-dev.sandhata.com/practice-dashboard,https://new-practice-dashboard-dev.sandhata.com,http://localhost:5173,http://localhost:5173/home,http://localhost:5173/practice-dashboard}
+  redirect-uri: ${AZURE_REDIRECT_URI:https://practice-dashboard.sandhata.com,https://practice-dashboard.sandhata.com/practice-dashboard,https://practice-dashboard-dev.sandhata.com,https://new-practice-dashboard-dev.sandhata.com/practice-dashboard,https://new-practice-dashboard-dev.sandhata.com,http://localhost:5173,http://localhost:5173/home,http://localhost:5173/practice-dashboard}
   scopes: ${AZURE_SCOPES:openid profile email}
 
 # Session JWT — the gateway's own token, set as an HttpOnly cookie after a
